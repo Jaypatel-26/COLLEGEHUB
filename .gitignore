@@ -1,0 +1,12 @@
+# Local/private config
+backend/config.local.php
+
+# Logs and temp files
+*.log
+*.tmp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+.vercel

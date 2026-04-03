@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub | College Learning Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+    <!-- Mobile Nav Overlay -->
+    <div class="mob-overlay" id="mobOverlay" onclick="closeMobNav()"></div>
+
+    <!-- Mobile Drawer -->
+    <nav class="mob-drawer" id="mobDrawer" aria-label="Mobile navigation">
+        <div class="mob-drawer-header">
+            <span class="mob-drawer-title"><i class="fa-solid fa-bars-staggered"></i> Menu</span>
+            <button class="mob-drawer-close" onclick="closeMobNav()" aria-label="Close menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <a href="#resources" class="mob-nav-link" onclick="closeMobNav()">
+            <i class="fa-solid fa-book-open"></i> Resources
+        </a>
+        <a href="about-us.html" target="_blank" rel="noopener" class="mob-nav-link" onclick="closeMobNav()">
+            <i class="fa-solid fa-circle-info"></i> About
+        </a>
+        <a href="#contact" class="mob-nav-link" onclick="closeMobNav()">
+            <i class="fa-solid fa-envelope"></i> Contact
+        </a>
+    </nav>
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="#home" class="brand">
+                <img src="LOGO.jpg" alt="Study Hub logo" class="brand-logo">
+                <div>
+                    <p class="brand-title">Study Hub</p>
+                    <p class="brand-subtitle">College Learning Portal</p>
+                </div>
+            </a>
+            <!-- Desktop nav (hidden on mobile) -->
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#resources">Resources</a>
+                <a href="about-us.html" target="_blank" rel="noopener">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <!-- Hamburger (only on mobile) -->
+            <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobNav()" aria-label="Open menu" aria-expanded="false">
+                <span class="ham-bar"></span>
+                <span class="ham-bar"></span>
+                <span class="ham-bar"></span>
+            </button>
+            <div class="header-user" id="headerUser">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="user-meta">
+                    <p class="user-name" id="userName">Guest User</p>
+                    <p class="user-id" id="userId">Guest ID: --</p>
+                    <button type="button" class="user-action-btn" id="userActionBtn" hidden>Logout / Reset</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <div class="container">
+                <section class="ai-chat" id="ai-location-chat">
+                    <div class="container">
+                        <h2>AI Material Location Chat</h2>
+                        <p class="section-subtitle">Bas subject name likho aur direct material location + link pao.</p>
+                        <div class="chat-shell" aria-live="polite">
+                            <div class="chat-messages" id="chatMessages">
+                                <article class="chat-bubble bot">
+                                    <p>Hi! Main AI Location Chat hoon. Sirf subject location deta hoon.</p>
+                                    <ul>
+                                        <li>"DBMS"</li>
+                                        <li>"Physics"</li>
+                                        <li>"Maths-2"</li>
+                                    </ul>
+                                </article>
+                            </div>
+                            <form class="chat-form" id="chatForm">
+                                <label for="chatInput" class="sr-only">Ask material location</label>
+                                <input type="text" id="chatInput" placeholder="Sirf subject name likho... (e.g., DSA, EVS, Physics)" autocomplete="off" required>
+                                <button type="submit" class="btn btn-primary">Send</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="resources" id="resources">
+            <div class="container">
+                <h2>Semester Resources</h2>
+                <p class="section-subtitle">Select your semester and access subject-wise material instantly.</p>
+                <div class="cards">
+                    <article class="card">
+                        <h3>1st Semester</h3>
+                        <a href="web-1st-sem.html" target="_blank" rel="noopener">Open Resources <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                    <article class="card">
+                        <h3>2nd Semester</h3>
+                        <a href="web-2nd-sem.html" target="_blank" rel="noopener">Open Resources <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                    <article class="card">
+                        <h3>3rd Semester</h3>
+                        <a href="web-3rd-sem.html" target="_blank" rel="noopener">Open Resources <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="join-community-section" id="join-community-section">
+            <div class="container">
+                <div class="join-community-centered">
+                    <div class="join-header">
+                        <div class="join-logo">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h2 id="joinSectionTitle">Join Our Community</h2>
+                    </div>
+                    
+                    <div class="join-action">
+                        <a href="join-community.html" class="btn btn-primary join-btn-large" id="joinCommunityCta">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span id="joinCommunityCtaText">Join Community Now</span>
+                        </a>
+                        <p style="margin:.65rem 0 0; text-align:center;">
+                            <a href="admin.html" style="color:#7dd3fc; text-decoration:none; font-weight:600;">Admin Panel</a>
+                        </p>
+                        <p class="join-note" id="joinCommunityNote">Free forever - No credit card required</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Developer Section -->
+        <section class="developer-section" id="developer">
+            <div class="container" style="text-align: center;">
+                <h2 class="dev-title" style="margin-bottom: 2.5rem;">Meet the Developers</h2>
+                
+                <div class="dev-slider-wrapper">
+                    <!-- Left Arrow -->
+                    <button class="dev-arrow left-arrow" id="prevDevBtn" aria-label="Previous Developer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="dev-slider-viewport">
+                        <div class="dev-slider-track" id="devSliderTrack">
+                            
+                            <!-- Dev 1: Patel Jay -->
+                            <div class="developer-card dev-slide">
+                                <div class="dev-content">
+                                    <div class="dev-avatar-wrapper">
+                                        <div class="dev-avatar-ring"></div>
+                                        <img src="jay_patel.jpg" alt="Patel Jay" class="dev-avatar">
+                                    </div>
+                                    <div class="dev-info">
+                                        <h3>Patel Jay</h3>
+                                        <p class="dev-role">Full Stack Developer & Creator</p>
+                                        <a href="https://www.linkedin.com/in/jay-patel-1a9218363?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="btn btn-linkedin">
+                                            <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dev 2: Dhrupalsinh Solanki -->
+                            <div class="developer-card dev-slide">
+                                <div class="dev-content">
+                                    <div class="dev-avatar-wrapper">
+                                        <div class="dev-avatar-ring"></div>
+                                        <img src="dhrupal.png" alt="Dhrupalsinh Solanki" class="dev-avatar" style="object-position: center top;">
+                                    </div>
+                                    <div class="dev-info">
+                                        <h3>Dhrupalsinh Solanki</h3>
+                                        <p class="dev-role">Developer</p>
+                                        <a href="https://www.linkedin.com/in/dhrupalsinh-solanki-662442332?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="btn btn-linkedin">
+                                            <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Right Arrow -->
+                    <button class="dev-arrow right-arrow" id="nextDevBtn" aria-label="Next Developer">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <p>
+                Created and managed by
+                <strong>JAYKUMAR S. PATEL</strong>.
+            </p>
+            <p> <span id="currentYear"></span> Study Hub</p>
+        </div>
+        <div class="container footer-impact">
+            <p class="footer-impact-title">Our Impact</p>
+            <div class="footer-impact-grid">
+                <p><i class="fa-solid fa-signal"></i> Online Now: <strong id="impactOnlineNow">0</strong></p>
+                <p><i class="fa-solid fa-users"></i> Total Users: <strong id="impactTotalUsers">0</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="web.js"></script>
+    <script>
+        // --- Mobile Nav Logic ---
+        function toggleMobNav() {
+            const drawer = document.getElementById('mobDrawer');
+            const overlay = document.getElementById('mobOverlay');
+            const btn = document.getElementById('hamburgerBtn');
+            const isOpen = drawer.classList.contains('open');
+            drawer.classList.toggle('open', !isOpen);
+            overlay.classList.toggle('show', !isOpen);
+            btn.classList.toggle('open', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+        }
+        function closeMobNav() {
+            document.getElementById('mobDrawer').classList.remove('open');
+            document.getElementById('mobOverlay').classList.remove('show');
+            const btn = document.getElementById('hamburgerBtn');
+            if(btn) {
+                btn.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobNav();
+        });
+
+        // --- Developer Carousel Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('devSliderTrack');
+            const slides = document.querySelectorAll('.dev-slide');
+            const prevBtn = document.getElementById('prevDevBtn');
+            const nextBtn = document.getElementById('nextDevBtn');
+            
+            if(!track || slides.length === 0) return;
+
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+            let autoSlideInterval;
+
+            function updateSlider() {
+                // Move track by -100% per slide
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateSlider();
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            }
+
+            function startAutoSlide() {
+                stopAutoSlide();
+                autoSlideInterval = setInterval(nextSlide, 4000); // 4 seconds auto-scroll
+            }
+
+            function stopAutoSlide() {
+                if(autoSlideInterval) clearInterval(autoSlideInterval);
+            }
+
+            // Event Listeners for manual arrows
+            if(nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    startAutoSlide(); // Reset interval exactly after manual click
+                });
+            }
+            if(prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    startAutoSlide();
+                });
+            }
+
+            // Pause on hover
+            const wrapper = document.querySelector('.dev-slider-wrapper');
+            if(wrapper) {
+                wrapper.addEventListener('mouseenter', stopAutoSlide);
+                wrapper.addEventListener('mouseleave', startAutoSlide);
+                wrapper.addEventListener('touchstart', stopAutoSlide, {passive: true});
+                wrapper.addEventListener('touchend', startAutoSlide, {passive: true});
+            }
+
+            // Init
+            startAutoSlide();
+        });
+    </script>
+</body>
+</html>
