@@ -3,205 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <title>About Us | Study Hub</title>
+    <meta name="description" content="Learn about Study Hub - the premier college learning portal for engineering students.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <style>
-        /* General Body Styling */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f0f4ff;
+            --surface: rgba(255,255,255,0.85);
+            --border: rgba(99,102,241,0.15);
+            --border-brand: rgba(99,102,241,0.4);
+            --brand: #6366f1;
+            --text: #1e1b4b;
+            --muted: #6b7280;
+        }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            padding: 20px;
-            color: #333;
-        }
-
-        /* Main Content Container */
-        .content-wrapper {
-            background-color: #ffffff;
-            border-radius: 25px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-            padding: 40px 50px;
-            width: 100%;
-            max-width: 800px;
-            text-align: left;
-            opacity: 0;
-            animation: fadeIn 0.8s ease-out forwards;
-        }
-        
-        h1 {
-            font-size: 2.5em;
-            text-align: center;
-            margin-bottom: 30px;
-            color: #444;
-        }
-
-        h2 {
-            font-size: 1.8em;
-            color: #555;
-            margin-top: 40px;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 10px;
-        }
-
-        p {
-            font-size: 1.1em;
-            line-height: 1.8;
-            color: #666;
-            margin-bottom: 20px;
-        }
-        
-        .creator-info {
-            text-align: center;
-            margin-top: 50px;
-            padding-top: 30px;
-            border-top: 1px solid #eee;
-        }
-        
-        .creator-info p {
-            font-size: 1.2em;
-            font-weight: 500;
-        }
-        
-        .creator-info strong {
-            color: #667eea;
-        }
-
-        /* Back to Home Link */
-        .back-link {
-            text-decoration: none;
-            color: #aaa;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 14px;
-        }
-
-        .back-link:hover {
-            color: #777;
-        }
-        
-        .center-link {
-            text-align: center;
-            margin-top: 40px;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        /* Styles for the moved box */
-        .info-box {
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            margin: 0 auto 40px auto;
-            background: linear-gradient(135deg, #1e90ff 0%, #2563eb 100%);
-            color: #fff;
-            animation: floatY 4s ease-in-out infinite;
-            text-align: left;
-            max-width: 90%;
-        }
-
-        .info-box h2 {
-            margin-top: 0;
-            font-size: 24px;
-            border-bottom: none; /* Override general h2 style */
-            padding-bottom: 0;
-        }
-
-        .info-box p {
             line-height: 1.6;
-            color: #fff; /* Override general p style */
+            overflow-x: hidden;
         }
 
-        /* floating animation */
-        @keyframes floatY {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 10% 0%, rgba(99,102,241,0.1) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 40% at 90% 5%, rgba(245,158,11,0.07) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        @media (max-width: 700px) {
-            body {
-                padding: 12px;
-                align-items: flex-start;
-            }
+        body > * { position: relative; z-index: 1; }
 
-            .content-wrapper {
-                padding: 24px 16px;
-                border-radius: 16px;
-            }
-
-            h1 {
-                font-size: 1.8em;
-                margin-bottom: 18px;
-            }
-
-            h2,
-            .info-box h2 {
-                font-size: 1.35em;
-                margin-top: 24px;
-            }
-
-            p,
-            .creator-info p {
-                font-size: 1rem;
-                line-height: 1.7;
-            }
-
-            .info-box {
-                padding: 18px 14px;
-                margin-bottom: 20px;
-                max-width: 100%;
-            }
-
-            .creator-info {
-                margin-top: 28px;
-                padding-top: 18px;
-            }
-
-            .center-link {
-                margin-top: 24px;
-            }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
+        /* NAV */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .nav-brand i { color: var(--brand); }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.45rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--text);
+            border-color: var(--border-brand);
+            background: rgba(56,189,248,0.06);
+        }
+
+        /* CONTENT */
+        .page-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        .page-hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-hero-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2));
+            border: 1px solid var(--border-brand);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--brand);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 30px rgba(56,189,248,0.15);
+        }
+
+        .page-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* INFO BOX */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(56,189,248,0.08));
+            border: 1px solid var(--border-brand);
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.6s 0.1s ease both;
+            box-shadow: 0 10px 30px rgba(99,102,241,0.05);
+        }
+
+        .highlight-box-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--brand);
+            margin-bottom: 0.75rem;
+        }
+
+        .highlight-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+        }
+
+        .highlight-box p {
+            color: #334155;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* CONTENT CARD */
+        .content-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.6s 0.2s ease both;
+            box-shadow: 0 10px 30px rgba(99,102,241,0.04);
+            backdrop-filter: blur(12px);
+        }
+
+        .content-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .content-card h2 i { color: var(--brand); font-size: 1rem; }
+
+        .content-card p {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+        /* CREATOR CARD */
+        .creator-card {
+            background: var(--surface);
+            border: 1px solid var(--border-brand);
+            border-radius: 18px;
+            padding: 2rem 2.5rem;
+            text-align: center;
+            animation: fadeUp 0.6s 0.3s ease both;
+            box-shadow: 0 10px 30px rgba(99,102,241,0.06);
+            backdrop-filter: blur(12px);
+        }
+
+        .creator-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2));
+            border: 2px solid var(--border-brand);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--brand);
+            margin-bottom: 1rem;
+        }
+
+        .creator-card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .creator-card strong {
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        /* BACK LINK */
+        .center-back {
+            text-align: center;
+            margin-top: 2.5rem;
+            animation: fadeUp 0.6s 0.4s ease both;
+        }
     </style>
 </head>
 <body>
 
-    <div class="content-wrapper">
-        <h1>About Our Platform</h1>
+    <!-- Nav -->
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Study Hub
+            </a>
+            <a href="index.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </nav>
 
-        <div class="info-box">
-            <h2>Our Platform</h2>
+    <!-- Page Content -->
+    <div class="page-wrap">
+
+        <!-- Hero -->
+        <div class="page-hero">
+            <div class="page-hero-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h1>About <span class="gradient-text">Our Platform</span></h1>
+            <p>Empowering engineering students with organized, quality study resources.</p>
+        </div>
+
+        <!-- Highlight Box -->
+        <div class="highlight-box">
+            <div class="highlight-box-label">
+                <i class="fa-solid fa-star"></i>
+                Our Platform
+            </div>
+            <h2>A Comprehensive Digital Hub</h2>
             <p>
                 This platform serves as a comprehensive digital hub designed specifically to facilitate academic excellence. The website is known for its extensive and meticulously organized repository, offering a wide array of high-quality study resources. Users can easily navigate through subject-specific sections, ensuring students and educators alike have immediate access to verified and up-to-date educational materials essential for effective learning and teaching.
             </p>
         </div>
-        
-        <p>
-            Welcome to our dedicated hub for engineering study materials. We understand the challenges students face in finding reliable, organized, and high-quality resources. Our platform was created to bridge that gap.
-        </p>
 
-        <h2>Our Mission</h2>
-        <p>
-            Our mission is simple: to provide a centralized, easy-to-navigate repository of study materials for engineering students. We aim to support academic excellence by offering immediate access to a wide array of notes, papers, and essential learning content, all verified and up-to-date.
-        </p>
+        <!-- Welcome -->
+        <div class="content-card">
+            <h2><i class="fa-solid fa-hand-wave"></i> Welcome</h2>
+            <p>
+                Welcome to our dedicated hub for engineering study materials. We understand the challenges students face in finding reliable, organized, and high-quality resources. Our platform was created to bridge that gap — making quality education accessible to every student.
+            </p>
+        </div>
 
-        <div class="creator-info">
-            <p>This platform is managed and created by <strong>JAYKUMAR S. PATEL</strong>.</p>
+        <!-- Mission -->
+        <div class="content-card">
+            <h2><i class="fa-solid fa-bullseye"></i> Our Mission</h2>
+            <p>
+                Our mission is simple: to provide a centralized, easy-to-navigate repository of study materials for engineering students. We aim to support academic excellence by offering immediate access to a wide array of notes, papers, and essential learning content, all verified and up-to-date. Every student deserves access to the best resources — for free.
+            </p>
         </div>
-        
-        <div class="center-link">
-             <a href="index.html" class="back-link">← Back to Home</a>
+
+        <!-- Creator -->
+        <div class="creator-card">
+            <div class="creator-avatar">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <p>This platform is managed and created by</p>
+            <p style="font-size:1.1rem;font-weight:700;margin-top:0.4rem;">
+                <strong>JAYKUMAR S. PATEL</strong>
+            </p>
         </div>
+
+        <!-- Back -->
+        <div class="center-back">
+            <a href="index.html" class="back-btn" style="font-size:0.9rem;padding:0.6rem 1.4rem;">
+                <i class="fa-solid fa-house"></i>
+                Return to Home
+            </a>
+        </div>
+
     </div>
 
-
-</html></body>
 </body>
 </html>

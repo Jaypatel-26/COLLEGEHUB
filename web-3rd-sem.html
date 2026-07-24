@@ -4,70 +4,77 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>3rd Sem Material</title>
-    <link rel="stylesheet" href="web.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
-        /* General Body Styling */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { background: #f0f4ff; }
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: 'Inter', sans-serif;
+            background: #f0f4ff;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
-            padding: 20px;
+            padding: 2rem 1rem;
+            margin: 0;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 10% 0%, rgba(99,102,241,0.12) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 50% at 90% 5%, rgba(245,158,11,0.08) 0%, transparent 50%);
+            pointer-events: none; z-index: 0;
         }
 
         .main-container {
-            width: 100%;
-            max-width: 1000px;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
-            padding: 50px;
+            position: relative; z-index: 1;
+            width: 100%; max-width: 1000px;
+            background: rgba(255,255,255,0.92);
+            border-radius: 24px;
+            box-shadow: 0 8px 40px rgba(99,102,241,0.12), 0 2px 8px rgba(0,0,0,0.04);
+            border: 1.5px solid rgba(99,102,241,0.12);
+            padding: 2.5rem 3rem;
             animation: slideUp 0.8s ease-out;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
+        .header { text-align: center; margin-bottom: 2.5rem; }
         .header h1 {
-            color: #333;
-            font-size: 28px;
-            margin: 0 0 10px 0;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #1e1b4b; font-size: 1.8rem; font-weight: 700;
+            margin: 0 0 0.5rem 0; letter-spacing: -0.02em;
         }
-
-        .header p {
-            color: #666;
-            font-size: 14px;
-        }
+        .header p { color: #6b7280; font-size: 0.95rem; }
 
         .subjects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            gap: 1.25rem;
         }
 
         .subject-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 12px;
-            padding: 30px;
+            background: linear-gradient(145deg, #6366f1, #4f46e5);
+            border-radius: 20px;
+            padding: 1.75rem 1.5rem;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-            position: relative;
-            overflow: hidden;
-            text-decoration: none;
-            display: block;
+            box-shadow: 0 6px 20px rgba(99,102,241,0.3);
+            position: relative; overflow: hidden;
+            text-decoration: none; display: block;
+            opacity: 0; animation: fadeIn 0.6s ease-out forwards;
         }
-
-        .subject-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
-        }
+        .subject-card:nth-child(1){animation-delay:0.1s}
+        .subject-card:nth-child(2){animation-delay:0.2s}
+        .subject-card:nth-child(3){animation-delay:0.3s}
+        .subject-card:nth-child(4){animation-delay:0.4s}
+        .subject-card:nth-child(5){animation-delay:0.5s}
+        .subject-card:nth-child(6){animation-delay:0.6s}
+        .subject-card:nth-child(7){animation-delay:0.7s}
+        .subject-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 16px 40px rgba(99,102,241,0.45); }
 
         .subject-card::before {
             content: '';
@@ -91,73 +98,27 @@
         }
 
         .subject-name {
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: white;
+            font-size: 1.2rem; font-weight: 700;
+            margin-bottom: 1rem; color: white;
         }
 
         .download-btn {
-            background: white;
-            color: #667eea;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            animation: pulse 2s infinite;
-            display: inline-block;
-            text-decoration: none;
+            background: white; color: #4f46e5; border: none;
+            padding: 0.55rem 1.6rem; border-radius: 50px;
+            font-weight: 700; cursor: pointer; font-size: 0.82rem;
+            font-family: inherit; transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: inline-block; text-decoration: none;
         }
+        .subject-card:hover .download-btn { background: #f0f4ff; transform: scale(1.05); }
+        .download-btn::before { content: '⬇ '; }
 
-        .subject-card:hover .download-btn {
-            background: #f0f0f0;
-            transform: scale(1.05);
-            animation: none;
-        }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 
-        .download-btn::before {
-            content: '⬇ ';
-        }
-
-        @keyframes slideUp {
-            from {
-                transform: translateY(50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-            }
-            50% {
-                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-            }
-        }
-
-        .back-link {
-            text-align: center;
-            margin-top: 40px;
-        }
-
-        .back-link a {
-            color: #aaa; /* Lighter gray color */
-            text-decoration: none;
-            font-weight: 500; /* Normal font weight */
-            transition: color 0.3s;
-            font-size: 14px;
-        }
-
-        .back-link a:hover {
-            color: #777; /* Darker gray on hover */
-        }
+        .back-link { text-align: center; margin-top: 2.5rem; }
+        .back-link a { color: #6366f1; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+        .back-link a:hover { color: #4f46e5; }
 
         @media (max-width: 700px) {
             body {

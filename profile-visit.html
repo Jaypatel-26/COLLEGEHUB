@@ -9,12 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="web.css">
+    <link rel="stylesheet" href="theme-light.css">
     <style>
+        body > * { position: relative; z-index: 1; }
         .btn-secondary:hover {
-            background: rgba(148, 163, 184, 0.2) !important;
-            border-color: rgba(148, 163, 184, 0.6);
+            background: rgba(99,102,241,0.12) !important;
+            border-color: rgba(99,102,241,0.35) !important;
+            color: #4f46e5 !important;
             transform: translateY(-2px);
         }
+        .community-card p strong { color: #374151 !important; }
+        .community-card p span { color: #6b7280 !important; }
     </style>
 </head>
 <body class="community-layout">

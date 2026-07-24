@@ -562,19 +562,55 @@ document.addEventListener('DOMContentLoaded', () => {
             page: 'web-3rd-sem.html',
             link: 'https://drive.google.com/drive/folders/1EjYMkjiixFBJF9F2WtseVlP0-JySFuKe?usp=drive_link',
             aliases: ['d.s.a', 'dsa', 'data structures', 'data structure and algorithms']
+        },
+        {
+            label: 'POM',
+            semester: 4,
+            page: 'web-4th-sem.html',
+            link: 'https://drive.google.com/drive/folders/1gbN7TA6nTyhZups_hZPnRx2s4K-sl3XT?usp=drive_link',
+            aliases: ['pom', 'principles of management', 'management']
+        },
+        {
+            label: 'OS',
+            semester: 4,
+            page: 'web-4th-sem.html',
+            link: 'https://drive.google.com/drive/folders/1yQzWbr_Nfz5mUwP5XiwrdEl_GE04t7SQ?usp=drive_link',
+            aliases: ['os', 'operating systems', 'operating system']
+        },
+        {
+            label: 'OOPJ',
+            semester: 4,
+            page: 'web-4th-sem.html',
+            link: 'https://drive.google.com/drive/folders/1ZM-TjZuZNYve6ow97uSHAFvDsOfmJwbZ?usp=drive_link',
+            aliases: ['oopj', 'object oriented programming in java', 'java programming']
+        },
+        {
+            label: 'COA',
+            semester: 4,
+            page: 'web-4th-sem.html',
+            link: 'https://drive.google.com/drive/folders/1iNU0yCKpZ50AFRH7zE3rE4Qs3syPS_bh?usp=drive_link',
+            aliases: ['coa', 'computer organization', 'computer organisation', 'computer architecture']
         }
     ];
 
     const normalize = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
     const findSubject = (query) => {
-        const normalizedQuery = normalize(query);
+        const normalizedQuery = ` ${normalize(query)} `;
         return subjectDirectory.find((subject) =>
-            subject.aliases.some((alias) => normalizedQuery.includes(normalize(alias)))
+            subject.aliases.some((alias) => {
+                const normalizedAlias = ` ${normalize(alias)} `;
+                return normalizedQuery.includes(normalizedAlias);
+            })
         );
     };
 
-    const semesterSuffix = (semester) => (semester === 1 ? 'st' : semester === 2 ? 'nd' : 'rd');
+    const semesterSuffix = (semester) => {
+        if (semester === 1) return 'st';
+        if (semester === 2) return 'nd';
+        if (semester === 3) return 'rd';
+        return 'th';
+    };
 
     const addMessage = (content, role) => {
         if (!chatMessages) return;
@@ -603,7 +639,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
             <p><strong>Ye AI Location Chat hai.</strong></p>
             <p>Ye sirf subject material ka location/link hi de sakta hai, aur kuch nahi.</p>
-            <p>Example try karo: <strong>"DBMS"</strong>, <strong>"Maths-2"</strong>, <strong>"Physics"</strong>.</p>
+            <p>Example try karo: <strong>"DBMS"</strong>, <strong>"Maths-2"</strong>, <strong>"Physics"</strong>, <strong>"POM"</strong>, <strong>"OS"</strong>, <strong>"OOPJ"</strong>, <strong>"COA"</strong>.</p>
         `;
     };
 
